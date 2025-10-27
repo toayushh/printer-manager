@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <RootNamespace>PrinterManager.Spooler</RootNamespace>
+    <Description>Print spooler operations via PowerShell cmdlets</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Management.Automation" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Logging\PrinterManager.Logging.csproj" />
+    <ProjectReference Include="..\Drivers\PrinterManager.Drivers.csproj" />
+  </ItemGroup>
+
+</Project>

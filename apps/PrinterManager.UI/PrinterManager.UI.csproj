@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>PrinterManager.UI</RootNamespace>
+    <Description>Modern WPF Desktop application for printer management</Description>
+    
+    <!-- Self-Contained Deployment Settings -->
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PublishSingleFile>true</PublishSingleFile>
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MaterialDesignThemes" />
+    <PackageReference Include="MaterialDesignColors" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="ModernWpfUI" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Reference all modules -->
+    <ProjectReference Include="..\..\modules\Discovery\PrinterManager.Discovery.csproj" />
+    <ProjectReference Include="..\..\modules\Drivers\PrinterManager.Drivers.csproj" />
+    <ProjectReference Include="..\..\modules\Spooler\PrinterManager.Spooler.csproj" />
+    <ProjectReference Include="..\..\modules\Health\PrinterManager.Health.csproj" />
+    <ProjectReference Include="..\..\modules\Logging\PrinterManager.Logging.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.IO.Pipes" />
+    <PackageReference Include="Newtonsoft.Json" />
+    <PackageReference Include="System.Management" />
+    <PackageReference Include="Microsoft.Web.WebView2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\doradoimpex-logo.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+  </ItemGroup>
+
+</Project>

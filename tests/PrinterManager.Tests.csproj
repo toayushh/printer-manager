@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>PrinterManager.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="Moq" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Reference all modules for testing -->
+    <ProjectReference Include="..\modules\Discovery\PrinterManager.Discovery.csproj" />
+    <ProjectReference Include="..\modules\Drivers\PrinterManager.Drivers.csproj" />
+    <ProjectReference Include="..\modules\Spooler\PrinterManager.Spooler.csproj" />
+    <ProjectReference Include="..\modules\Health\PrinterManager.Health.csproj" />
+    <ProjectReference Include="..\modules\Logging\PrinterManager.Logging.csproj" />
+  </ItemGroup>
+
+</Project>

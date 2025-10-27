@@ -1,0 +1,135 @@
+<Page x:Class="PrinterManager.UI.Views.HardwareInfoPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      xmlns:viewmodels="clr-namespace:PrinterManager.UI.ViewModels"
+      Background="White">
+
+    <Page.DataContext>
+        <viewmodels:HardwareInfoViewModel/>
+    </Page.DataContext>
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Enhanced Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,30">
+            <TextBlock Text="Hardware Information" 
+                       FontSize="28" FontWeight="Bold" 
+                       Foreground="{StaticResource PrimaryBlueBrush}"/>
+            <TextBlock Text="View detailed system hardware specifications" 
+                       FontSize="15" Foreground="#666666" Margin="0,8,0,0"/>
+        </StackPanel>
+
+        <!-- Enhanced System Info Card -->
+        <materialDesign:Card Grid.Row="1" Padding="25" Margin="0,0,0,25"
+                             materialDesign:ElevationAssist.Elevation="Dp3">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Enhanced Icon -->
+                <Border Grid.Column="0" Width="60" Height="60" CornerRadius="30" 
+                        Background="#E3F2FD" VerticalAlignment="Center" Margin="0,0,20,0">
+                    <materialDesign:PackIcon Kind="Monitor" Width="36" Height="36" 
+                                             Foreground="#1976D2"
+                                             HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding ComputerName}" FontSize="20" FontWeight="Bold"
+                               Foreground="#212121"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                        <Border Background="#E8F5E9" CornerRadius="12" Padding="8,4" Margin="0,0,8,0">
+                            <TextBlock Text="{Binding OsArchitecture}" FontSize="12" FontWeight="SemiBold"
+                                       Foreground="#388E3C"/>
+                        </Border>
+                        <TextBlock Text="{Binding OsName}" FontSize="13" Foreground="#616161" 
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <ProgressBar IsIndeterminate="True" Width="32" Height="32" 
+                                 Style="{StaticResource MaterialDesignCircularProgressBar}"
+                                 Foreground="#4CAF50"
+                                 Visibility="{Binding IsScanning, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                 Margin="0,0,12,0"/>
+                    <Button Content="🔍 SCAN NOW" 
+                            Style="{StaticResource MaterialDesignRaisedButton}"
+                            materialDesign:ButtonAssist.CornerRadius="6"
+                            FontSize="14" FontWeight="SemiBold"
+                            Command="{Binding ScanHardwareCommand}"
+                            IsEnabled="{Binding IsScanning, Converter={StaticResource InvertedBooleanConverter}}"
+                            Width="140" Height="44">
+                        <Button.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Color="#0078D4" Offset="0"/>
+                                <GradientStop Color="#0063B1" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Button.Background>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </materialDesign:Card>
+
+        <!-- Enhanced Hardware List -->
+        <materialDesign:Card Grid.Row="2" materialDesign:ElevationAssist.Elevation="Dp2">
+            <ScrollViewer>
+                <StackPanel>
+                    <!-- Header -->
+                    <Border Background="#F5F5F5" Padding="20,15">
+                        <TextBlock Text="💻 Hardware Components" 
+                                   FontSize="16" FontWeight="SemiBold" 
+                                   Foreground="#212121"/>
+                    </Border>
+                    
+                    <ItemsControl ItemsSource="{Binding HardwareItems}" Margin="20">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="White" BorderBrush="#E0E0E0" BorderThickness="0,0,0,1" 
+                                        Padding="18,15" Margin="0,0,0,8">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="220"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- Enhanced Icon -->
+                                        <Border Grid.Column="0" Width="40" Height="40" CornerRadius="20" 
+                                                Background="#E3F2FD" VerticalAlignment="Center" Margin="0,0,15,0">
+                                            <materialDesign:PackIcon Kind="{Binding Icon}" 
+                                                                     Width="24" Height="24" 
+                                                                     Foreground="#1976D2"
+                                                                     HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        
+                                        <TextBlock Grid.Column="1" 
+                                                   Text="{Binding Category}" 
+                                                   FontSize="14" FontWeight="SemiBold"
+                                                   Foreground="#212121"
+                                                   VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="2" 
+                                                   Text="{Binding Details}" 
+                                                   FontSize="14" 
+                                                   Foreground="#616161"
+                                                   VerticalAlignment="Center" 
+                                                   TextWrapping="Wrap"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+        </materialDesign:Card>
+    </Grid>
+</Page>

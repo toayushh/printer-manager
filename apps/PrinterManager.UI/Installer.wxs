@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" 
+           Name="PrinterManager" 
+           Language="1033" 
+           Version="1.0.0.0" 
+           Manufacturer="DoradoImpex" 
+           UpgradeCode="12345678-1234-1234-1234-123456789012">
+    
+    <Package InstallerVersion="200" 
+             Compressed="yes" 
+             InstallScope="perMachine" 
+             Description="Professional Printer Management Solution"
+             Comments="PrinterManager by DoradoImpex" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of PrinterManager is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Feature Id="ProductFeature" Title="PrinterManager" Level="1">
+      <ComponentGroupRef Id="ProductComponents" />
+      <ComponentRef Id="ApplicationShortcut" />
+    </Feature>
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="INSTALLFOLDER" Name="PrinterManager" />
+      </Directory>
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="ApplicationProgramsFolder" Name="PrinterManager"/>
+      </Directory>
+      <Directory Id="DesktopFolder" Name="Desktop"/>
+    </Directory>
+
+    <DirectoryRef Id="ApplicationProgramsFolder">
+      <Component Id="ApplicationShortcut" Guid="12345678-1234-1234-1234-123456789013">
+        <Shortcut Id="ApplicationStartMenuShortcut"
+                  Name="PrinterManager"
+                  Description="Professional Printer Management"
+                  Target="[INSTALLFOLDER]PrinterManager.UI.exe"
+                  WorkingDirectory="INSTALLFOLDER"/>
+        <Shortcut Id="ApplicationDesktopShortcut"
+                  Directory="DesktopFolder"
+                  Name="PrinterManager"
+                  Description="Professional Printer Management"
+                  Target="[INSTALLFOLDER]PrinterManager.UI.exe"
+                  WorkingDirectory="INSTALLFOLDER"/>
+        <RemoveFolder Id="ApplicationProgramsFolder" On="uninstall"/>
+        <RegistryValue Root="HKCU" 
+                       Key="Software\DoradoImpex\PrinterManager" 
+                       Name="installed" 
+                       Type="integer" 
+                       Value="1" 
+                       KeyPath="yes"/>
+      </Component>
+    </DirectoryRef>
+
+    <ComponentGroup Id="ProductComponents" Directory="INSTALLFOLDER">
+      <Component Id="PrinterManagerExe" Guid="12345678-1234-1234-1234-123456789014">
+        <File Id="PrinterManagerEXE" 
+              Source="bin\Release\net8.0-windows\win-x64\publish\PrinterManager.UI.exe" 
+              KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <Icon Id="icon.ico" SourceFile="Assets\doradoimpex-logo.png"/>
+    <Property Id="ARPPRODUCTICON" Value="icon.ico" />
+  </Product>
+</Wix>

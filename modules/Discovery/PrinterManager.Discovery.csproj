@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <RootNamespace>PrinterManager.Discovery</RootNamespace>
+    <Description>Network printer discovery using Windows Device Enumeration (WSD/IPP)</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Reference to Logging module for diagnostics -->
+    <ProjectReference Include="..\Logging\PrinterManager.Logging.csproj" />
+  </ItemGroup>
+
+</Project>
